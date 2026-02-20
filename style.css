@@ -876,3 +876,28 @@ body {
     z-index: 999;
     animation: particleBurst 0.8s ease-out forwards;
 }
+
+.h3 {
+    font-size: 1.2rem;
+    color: var(--gold-primary);
+    text-align: center;
+    margin-top: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    line-height: 1.8;
+    text-shadow: 0 0 20px rgba(212, 168, 67, 0.25);
+    margin-bottom: 1rem;
+    font-family: var(--font-body);
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    color: var(--gold-primary);
+    text-align: center;
+    margin-top: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    line-height: 1.8;
+    text-shadow: 0 0 20px rgba(212, 168, 67, 0.25);
+    margin-bottom: 1rem;
+    font-family: var(--font-body);
+    text-transform: uppercase;
+}
