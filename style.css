@@ -1,0 +1,878 @@
+/* ========================================
+   RAMADAN KAREEM - For Jidda
+   Islamic-themed Greeting Website
+   ======================================== */
+
+/* === CSS Custom Properties === */
+:root {
+    --navy-deep: #0a0e27;
+    --navy-mid: #0f1538;
+    --royal-blue: #1a237e;
+    --blue-accent: #1565c0;
+    --gold-primary: #d4a843;
+    --gold-light: #f0d68a;
+    --gold-dark: #b8860b;
+    --gold-glow: rgba(212, 168, 67, 0.3);
+    --gold-subtle: rgba(212, 168, 67, 0.08);
+    --text-primary: #f5f0e8;
+    --text-secondary: rgba(245, 240, 232, 0.75);
+    --text-muted: rgba(245, 240, 232, 0.5);
+    --glass-bg: rgba(15, 21, 56, 0.55);
+    --glass-border: rgba(212, 168, 67, 0.25);
+    --glass-border-strong: rgba(212, 168, 67, 0.5);
+    --shadow-gold: 0 0 40px rgba(212, 168, 67, 0.15);
+    --shadow-deep: 0 20px 60px rgba(0, 0, 0, 0.4);
+    --font-decorative: 'Amiri', serif;
+    --font-body: 'Outfit', sans-serif;
+}
+
+/* === Reset & Base === */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--navy-deep);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(175deg,
+            #050816 0%,
+            #0a0e27 15%,
+            #0f1538 35%,
+            #131b4d 50%,
+            #0f1538 70%,
+            #0a0e27 85%,
+            #050816 100%);
+    background-attachment: fixed;
+}
+
+/* === Stars Background === */
+.stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    animation: twinkle var(--twinkle-duration, 3s) ease-in-out infinite;
+    animation-delay: var(--twinkle-delay, 0s);
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: var(--star-min-opacity, 0.2);
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: var(--star-max-opacity, 0.9);
+        transform: scale(1.3);
+    }
+}
+
+/* === Crescent Moon === */
+.crescent-moon {
+    position: fixed;
+    top: 6%;
+    right: 10%;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    box-shadow:
+        inset -18px -4px 0 0 var(--gold-light),
+        0 0 30px rgba(240, 214, 138, 0.3),
+        0 0 60px rgba(240, 214, 138, 0.15);
+    z-index: 1;
+    animation: moonFloat 6s ease-in-out infinite;
+}
+
+.moon-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(240, 214, 138, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+@keyframes moonFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* === Lanterns === */
+.lantern {
+    position: fixed;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.lantern-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: lanternSway 4s ease-in-out infinite;
+}
+
+.lantern-cap {
+    width: 22px;
+    height: 6px;
+    background: var(--gold-dark);
+    border-radius: 3px 3px 0 0;
+    position: relative;
+}
+
+.lantern-cap::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 12px;
+    background: var(--gold-dark);
+}
+
+.lantern-glass {
+    width: 18px;
+    height: 30px;
+    background: linear-gradient(180deg, rgba(212, 168, 67, 0.6) 0%, rgba(212, 168, 67, 0.3) 100%);
+    border-radius: 4px;
+    border: 1px solid var(--gold-dark);
+    position: relative;
+}
+
+.lantern-glass::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 3px;
+    right: 3px;
+    bottom: 4px;
+    background: repeating-linear-gradient(180deg,
+            transparent,
+            transparent 4px,
+            rgba(184, 134, 11, 0.3) 4px,
+            rgba(184, 134, 11, 0.3) 5px);
+}
+
+.lantern-glow {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 168, 67, 0.2) 0%, transparent 70%);
+    animation: lanternGlow 2s ease-in-out infinite;
+}
+
+.lantern-base {
+    width: 14px;
+    height: 4px;
+    background: var(--gold-dark);
+    border-radius: 0 0 4px 4px;
+}
+
+.lantern-1 {
+    top: 5%;
+    left: 5%;
+}
+
+.lantern-2 {
+    top: 8%;
+    left: 85%;
+    animation-delay: -1.5s;
+}
+
+.lantern-3 {
+    top: 3%;
+    left: 45%;
+    animation-delay: -3s;
+}
+
+.lantern-2 .lantern-body {
+    animation-delay: -1.5s;
+}
+
+.lantern-3 .lantern-body {
+    animation-delay: -0.8s;
+}
+
+@keyframes lanternSway {
+
+    0%,
+    100% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+@keyframes lanternGlow {
+
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* === Hero Section === */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.bismillah {
+    font-family: var(--font-decorative);
+    font-size: 1.6rem;
+    color: var(--gold-primary);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.3s forwards;
+    text-shadow: 0 0 20px rgba(212, 168, 67, 0.3);
+}
+
+.hero-title {
+    font-family: var(--font-decorative);
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.6s forwards;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 40%, var(--gold-light) 60%, var(--gold-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 8px rgba(212, 168, 67, 0.3));
+}
+
+.moon-emoji {
+    -webkit-text-fill-color: initial;
+    display: inline-block;
+    animation: moonPulse 3s ease-in-out infinite;
+}
+
+@keyframes moonPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.hero-subtitle {
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    font-weight: 300;
+    color: var(--text-secondary);
+    max-width: 600px;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.9s forwards;
+    letter-spacing: 0.02em;
+}
+
+.hero-ornament {
+    color: var(--gold-primary);
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 1.2s forwards;
+    letter-spacing: 0.5em;
+    text-shadow: 0 0 10px rgba(212, 168, 67, 0.4);
+    font-weight: bold;
+    font-size: 1.5rem;
+    font-family: var(--font-decorative);
+    text-transform: uppercase;
+    text-align: center;
+    font-style: algerian;
+    font-weight: bold;
+    flood-color: var(--text-primary)
+}
+
+.top-ornament {
+    margin-bottom: 1.5rem;
+    animation-delay: 0.2s;
+}
+
+.bottom-ornament {
+    margin-top: 2rem;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 1.8s forwards;
+}
+
+.scroll-indicator span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 300;
+}
+
+.scroll-arrow {
+    width: 20px;
+    height: 20px;
+    border-right: 1.5px solid var(--gold-primary);
+    border-bottom: 1.5px solid var(--gold-primary);
+    transform: rotate(45deg);
+    animation: scrollBounce 2s ease-in-out infinite;
+    opacity: 0.6;
+}
+
+@keyframes scrollBounce {
+
+    0%,
+    100% {
+        transform: rotate(45deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(45deg) translateY(6px);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === Section Styles === */
+.message-section,
+.dua-section,
+.blessing-section {
+    padding: 5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title {
+    font-family: var(--font-decorative);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: var(--gold-light);
+    font-weight: 700;
+    margin-top: 1.5rem;
+    text-shadow: 0 0 20px rgba(212, 168, 67, 0.2);
+}
+
+/* === Ornamental Divider === */
+.ornamental-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.divider-star {
+    color: var(--gold-primary);
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    opacity: 0.4;
+}
+
+.divider-center {
+    font-size: 1.2rem;
+    color: var(--gold-primary);
+}
+
+/* === Glassmorphism Cards === */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 3rem;
+    max-width: 700px;
+    width: 100%;
+    position: relative;
+    box-shadow:
+        var(--shadow-gold),
+        var(--shadow-deep),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.glass-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    opacity: 0.5;
+}
+
+.glass-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: -50%;
+    width: 200%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    opacity: 0.3;
+}
+
+/* Card Corner Decorations */
+.card-corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    opacity: 0.5;
+}
+
+.card-corner-tl {
+    top: 8px;
+    left: 8px;
+    border-top: 2px solid var(--gold-primary);
+    border-left: 2px solid var(--gold-primary);
+    border-radius: 4px 0 0 0;
+}
+
+.card-corner-tr {
+    top: 8px;
+    right: 8px;
+    border-top: 2px solid var(--gold-primary);
+    border-right: 2px solid var(--gold-primary);
+    border-radius: 0 4px 0 0;
+}
+
+.card-corner-bl {
+    bottom: 8px;
+    left: 8px;
+    border-bottom: 2px solid var(--gold-primary);
+    border-left: 2px solid var(--gold-primary);
+    border-radius: 0 0 0 4px;
+}
+
+.card-corner-br {
+    bottom: 8px;
+    right: 8px;
+    border-bottom: 2px solid var(--gold-primary);
+    border-right: 2px solid var(--gold-primary);
+    border-radius: 0 0 4px 0;
+}
+
+/* === Message Card === */
+.message-text {
+    font-family: var(--font-body);
+    font-size: 1.12rem;
+    line-height: 2;
+    color: var(--text-secondary);
+    text-align: center;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+}
+
+.message-ameen {
+    font-family: var(--font-decorative);
+    font-size: 1.4rem;
+    color: var(--gold-primary);
+    text-align: center;
+    margin-top: 2rem;
+    font-weight: 700;
+    text-shadow: 0 0 15px rgba(212, 168, 67, 0.3);
+}
+
+/* === Dua Card === */
+.dua-arabic {
+    font-family: var(--font-decorative);
+    font-size: clamp(1.4rem, 3.5vw, 2rem);
+    color: var(--gold-light);
+    text-align: center;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+    text-shadow: 0 0 20px rgba(212, 168, 67, 0.25);
+}
+
+.dua-text {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    line-height: 2;
+    color: var(--text-secondary);
+    text-align: center;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.01em;
+}
+
+.dua-text:last-of-type {
+    margin-bottom: 0;
+}
+
+/* === Blessing Button === */
+.blessing-section {
+    padding-bottom: 4rem;
+}
+
+.blessing-btn {
+    position: relative;
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--navy-deep);
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 50%, var(--gold-dark) 100%);
+    border: none;
+    padding: 1.1rem 3rem;
+    border-radius: 60px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    box-shadow:
+        0 4px 20px rgba(212, 168, 67, 0.3),
+        0 0 40px rgba(212, 168, 67, 0.1);
+    letter-spacing: 0.03em;
+    z-index: 2;
+}
+
+.blessing-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow:
+        0 8px 30px rgba(212, 168, 67, 0.4),
+        0 0 60px rgba(212, 168, 67, 0.2);
+}
+
+.blessing-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.btn-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+    border-radius: 50%;
+    transition: width 0.6s ease, height 0.6s ease;
+    pointer-events: none;
+}
+
+.blessing-btn:hover .btn-glow {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-text {
+    position: relative;
+    z-index: 1;
+}
+
+/* === Modal === */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 8, 22, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    padding: 2rem;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    transform: scale(0.85) translateY(30px);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity: 1 !important;
+}
+
+.modal-overlay.active .modal {
+    transform: scale(1) translateY(0);
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    background: none;
+    border: none;
+    color: var(--gold-primary);
+    font-size: 1.8rem;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 10;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+.modal-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    animation: moonPulse 3s ease-in-out infinite;
+}
+
+.modal-text {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+.modal-sparkles {
+    margin-top: 2rem;
+    font-size: 1.5rem;
+    letter-spacing: 0.5em;
+}
+
+/* === Footer === */
+.footer {
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.footer .ornamental-divider {
+    margin-bottom: 2rem;
+}
+
+.footer-text {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+}
+
+.footer-ramadan {
+    font-family: var(--font-decorative);
+    font-size: 1rem;
+    color: var(--gold-primary);
+    opacity: 0.6;
+}
+
+/* === Scroll Reveal === */
+.section-header {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.section-header.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+    .crescent-moon {
+        width: 55px;
+        height: 55px;
+        top: 4%;
+        right: 8%;
+        box-shadow:
+            inset -14px -3px 0 0 var(--gold-light),
+            0 0 20px rgba(240, 214, 138, 0.3);
+    }
+
+    .moon-glow {
+        width: 110px;
+        height: 110px;
+    }
+
+    .lantern-1 {
+        top: 3%;
+        left: 3%;
+    }
+
+    .lantern-2 {
+        top: 5%;
+        left: 88%;
+    }
+
+    .lantern-3 {
+        display: none;
+    }
+
+    .glass-card {
+        padding: 2rem 1.5rem;
+        border-radius: 16px;
+    }
+
+    .bismillah {
+        font-size: 1.2rem;
+    }
+
+    .message-section,
+    .dua-section,
+    .blessing-section {
+        padding: 3.5rem 1.2rem;
+    }
+
+    .blessing-btn {
+        padding: 1rem 2.5rem;
+        font-size: 1rem;
+    }
+
+    .message-text,
+    .dua-text {
+        font-size: 1rem;
+        line-height: 1.9;
+    }
+
+    .modal {
+        padding: 2rem 1.5rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 1.5rem;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .glass-card {
+        padding: 1.8rem 1.2rem;
+    }
+
+    .dua-arabic {
+        font-size: 1.2rem;
+    }
+
+    .section-title {
+        font-size: 1.4rem;
+    }
+
+    .blessing-btn {
+        padding: 0.9rem 2rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* === Particle burst for button === */
+@keyframes particleBurst {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0);
+    }
+}
+
+.particle {
+    position: fixed;
+    pointer-events: none;
+    border-radius: 50%;
+    z-index: 999;
+    animation: particleBurst 0.8s ease-out forwards;
+}
